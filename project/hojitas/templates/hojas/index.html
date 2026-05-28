@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block titulo %} Lista de hojas {% endblock %}
+
+{% block contenido %}
+<div class="card">
+    <div class="card-header">
+        Listar hojas
+        <a name="" id="" class="btn btn-success" href="{% url 'crearh' %}" role="button">Agregar nueva hoja</a>
+    </div>
+    <div class="card-body">
+        <h4 class="card-title">Hojas</h4>
+        <div class="table-responsive">
+            <table class="table table-primary">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Imagen</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hoja in hojas %}
+                    <tr class="">
+                        <td>{{ hoja.id }}</td>
+                        <td>{{ hoja.nombre }}</td>
+                        <td>{{ hoja.precio }}</td>
+                        <th>
+                            <img src="{{ hoja.imagen.url }}" height="100">
+                        </th>
+                        <td>{{ hoja.descripcion }}</td>
+                        <th>
+                            <a name="" id="" class="btn btn-info" href="{% url 'editarh' %}" role="button">Editar</a>
+                            <a name="" id="" class="btn btn-danger" href="#" role="button">Borrar</a>
+                        </th>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer text-muted">
+        Footer
+    </div>
+</div>
+{% endblock %}

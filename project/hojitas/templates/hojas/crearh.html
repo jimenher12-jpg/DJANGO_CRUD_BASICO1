@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titulo %} Agregar nuevo hoja {% endblock %}
+
+
+{% block contenido %}
+
+<!--Formulario para agregar una nueva hoja-->
+
+<div class="card">
+    <div class="card-header">
+        Crear una hoja
+    </div>
+
+    <div class="card-body">
+        <h4 class="card-title">Datos de la hoja</h4>
+    {% include 'hojas/formh.html' %}
+
+    </div>
+    <div class="card-footer text-muted">
+       Footer
+    </div>
+
+</div>
+
+
+{% endblock %}
