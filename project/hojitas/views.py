@@ -17,8 +17,29 @@ def hojas(request):
 
 def crearh(request):
     #return render(request, 'hojas/crearh.html')
-    formulario=HojaForm()
+    formulario=HojaForm(request.POST or None, request.FILES or None)
+    
+    if formulario.is_valid():
+        formulario.save()
+        return redirect('hojas')
+    
+    return render(request, 'hojas/crearh.html', {'formulario': formulario})
+    
 
-def editarh(request):
-    return render(request, 'hojas/editarh.html')
+def editarh(request, id):
+    hoja=Hoja.objects.get(id=id)
+    formulario=HojaForm(request.POST or None, request.FILES or None, instance=hoja)
+    
+    if formulario.is_valid() and request.POST:
+        formulario.save()
+        return redirect('hojas')
+    
+    return render(request, 'hojas/editarh.html', {'formulario':formulario})
+
+def eliminarh(request, id):
+    
+    hoja=Hoja.objects.get(id=id)
+    hoja.delete()
+    
+    return redirect('hojas')
     

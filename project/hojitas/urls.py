@@ -8,5 +8,6 @@ urlpatterns=[
     path('nosotros/', views.nosotros, name='nosotros'),
     path('/hojas', views.hojas, name='hojas'),
     path('hojas/crearh', views.crearh, name='crearh'),
-    path('hojas/editarh', views.editarh, name='editarh'),
+    path('editarh/<int:id>', views.editarh, name='editarh'),
+    path('eliminarh/<int:id>', views.eliminarh, name='eliminarh'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) 

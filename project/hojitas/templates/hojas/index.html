@@ -33,8 +33,8 @@
                         </th>
                         <td>{{ hoja.descripcion }}</td>
                         <th>
-                            <a name="" id="" class="btn btn-info" href="{% url 'editarh' %}" role="button">Editar</a>
-                            <a name="" id="" class="btn btn-danger" href="#" role="button">Borrar</a>
+                            <a name="" id="" class="btn btn-info" href="{% url 'editarh' hoja.id %}" role="button">Editar</a>
+                            <a name="" id="" class="btn btn-danger" href="{% url 'eliminarh' hoja.id %}" role="button">Borrar</a>
                         </th>
                     </tr>
                     {% endfor %}
